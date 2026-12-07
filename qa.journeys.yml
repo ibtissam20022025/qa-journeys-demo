@@ -1,0 +1,31 @@
+# ProductPilot QA user journeys (docs/QA_JOURNEYS.md in ProductPilot).
+journeys:
+  - name: Contact form
+    start: /contact.html
+    viewports: [desktop, mobile]
+    steps:
+      - fill: { label: Email, value: qa@example.test }
+      - fill: { label: Message, value: Hello from ProductPilot QA }
+      - click: { role: button, name: Send }
+      - expect: { text: Thank you }
+
+  - name: Home to contact
+    start: /index.html
+    steps:
+      - click: { role: link, name: Write to us }
+      - expect: { url: /contact.html }
+      - expect: { visible: { role: heading, name: Contact us } }
+
+  - name: Sign in
+    start: /login.html
+    steps:
+      - fill: { label: Email, value: "{{account.email}}" }
+      - fill: { label: Password, value: "{{account.password}}" }
+      - click: { role: button, name: Sign in }
+      - expect: { text: Welcome back }
+
+  # Fails on purpose, to show how a failing journey is reported (step, reason, screenshot). Remove it afterwards.
+  - name: Order confirmation (fails on purpose)
+    start: /index.html
+    steps:
+      - expect: { text: Order confirmed }

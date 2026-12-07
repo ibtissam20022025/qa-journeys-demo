@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sign in · QA journeys demo</title>
+<style>body{font-family:system-ui,sans-serif;max-width:40rem;margin:2rem auto;padding:0 1rem;line-height:1.5}nav a{margin-right:1rem}label{display:block;margin:.75rem 0}input,textarea{display:block;width:100%;padding:.4rem;margin-top:.25rem;box-sizing:border-box}button{margin-top:1rem;padding:.5rem 1rem}</style>
+</head>
+<body>
+<nav aria-label="Main"><a href="/index.html">Home</a><a href="/contact.html">Contact</a><a href="/login.html">Sign in</a></nav>
+<main>
+<h1>Sign in</h1>
+<form id="login">
+  <label>Email <input id="email" type="email" required></label>
+  <label>Password <input id="password" type="password" required></label>
+  <button type="submit">Sign in</button>
+</form>
+<p id="result" role="status"></p>
+<script>
+  // Demo only: any email with a password of 8+ characters "signs in". Nothing is sent anywhere.
+  document.getElementById("login").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var ok = document.getElementById("password").value.length >= 8;
+    document.getElementById("result").textContent = ok ? "Welcome back" : "Wrong email or password";
+  });
+</script>
+</main>
+</body>
+</html>
