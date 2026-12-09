@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Buttons · QA journeys demo</title>
+<style>body{font-family:system-ui,sans-serif;max-width:40rem;margin:2rem auto;padding:0 1rem;line-height:1.5}nav a{margin-right:1rem}section{border:1px solid #ccc;border-radius:.5rem;padding:.75rem 1rem;margin:1rem 0}h2{font-size:1.1rem;margin:.25rem 0 .5rem}button{padding:.5rem 1rem;margin:.25rem .5rem .25rem 0}button:disabled{opacity:.6}label{display:block;margin:.5rem 0}select{padding:.4rem}[role=dialog]{border:2px solid #333;border-radius:.5rem;padding:1rem;margin-top:.75rem;background:#fff}</style>
+</head>
+<body>
+<nav aria-label="Main"><a href="/index.html">Home</a><a href="/buttons.html">Buttons</a><a href="/contact.html">Contact</a><a href="/login.html">Sign in</a></nav>
+<main>
+<h1>Buttons</h1>
+<p>Each block below changes the page when a button is clicked, so a QA journey can click it and check the result.</p>
+
+<section>
+  <h2>Counter</h2>
+  <p id="count" aria-live="polite">Count: 0</p>
+  <button type="button" id="add">Add one</button>
+  <button type="button" id="reset">Reset counter</button>
+</section>
+
+<section>
+  <h2>Details</h2>
+  <button type="button" id="toggle" aria-expanded="false" aria-controls="details">Show details</button>
+  <div id="details"></div>
+</section>
+
+<section>
+  <h2>Agree, then continue</h2>
+  <label><input type="checkbox" id="agree"> I agree</label>
+  <button type="button" id="continue" disabled>Continue</button>
+  <p id="agree-result" aria-live="polite">Tick the box first.</p>
+</section>
+
+<section>
+  <h2>Dialog</h2>
+  <button type="button" id="open">Open dialog</button>
+  <p id="dialog-result" aria-live="polite">The dialog is not open.</p>
+  <div id="dialog-slot"></div>
+</section>
+
+<section>
+  <h2>Colour</h2>
+  <label for="colour">Colour</label>
+  <select id="colour">
+    <option value="">Pick a colour</option>
+    <option>Red</option>
+    <option>Green</option>
+    <option>Blue</option>
+  </select>
+  <p id="colour-result" aria-live="polite">No colour chosen yet.</p>
+</section>
+</main>
+<script>
+  // Demo only: everything happens in the browser and nothing is sent anywhere.
+  var count = 0;
+  var countText = document.getElementById("count");
+  document.getElementById("add").addEventListener("click", function () { count += 1; countText.textContent = "Count: " + count; });
+  document.getElementById("reset").addEventListener("click", function () { count = 0; countText.textContent = "Count: 0"; });
+
+  // The details are added to the page and removed again (not only hidden), so "expect no text" sees them go.
+  var toggle = document.getElementById("toggle");
+  var details = document.getElementById("details");
+  toggle.addEventListener("click", function () {
+    var open = toggle.getAttribute("aria-expanded") === "true";
+    if (open) { details.textContent = ""; toggle.textContent = "Show details"; }
+    else { var p = document.createElement("p"); p.textContent = "These details appear only after a click."; details.appendChild(p); toggle.textContent = "Hide details"; }
+    toggle.setAttribute("aria-expanded", String(!open));
+  });
+
+  var agree = document.getElementById("agree");
+  var cont = document.getElementById("continue");
+  var agreeResult = document.getElementById("agree-result");
+  agree.addEventListener("change", function () { cont.disabled = !agree.checked; agreeResult.textContent = agree.checked ? "You can continue now." : "Tick the box first."; });
+  cont.addEventListener("click", function () { agreeResult.textContent = "You agreed and continued."; });
+
+  var slot = document.getElementById("dialog-slot");
+  var dialogResult = document.getElementById("dialog-result");
+  document.getElementById("open").addEventListener("click", function () {
+    if (slot.firstChild) return;
+    var box = document.createElement("div");
+    box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-labelledby", "dialog-heading");
+    var h = document.createElement("h3"); h.id = "dialog-heading"; h.textContent = "Are you sure?";
+    var close = document.createElement("button"); close.type = "button"; close.textContent = "Yes, close it";
+    close.addEventListener("click", function () { slot.textContent = ""; dialogResult.textContent = "Dialog closed."; document.getElementById("open").focus(); });
+    box.appendChild(h); box.appendChild(close); slot.appendChild(box);
+    dialogResult.textContent = "The dialog is open.";
+    close.focus();
+  });
+
+  var colour = document.getElementById("colour");
+  var colourResult = document.getElementById("colour-result");
+  colour.addEventListener("change", function () { colourResult.textContent = colour.value ? "You chose " + colour.value + "." : "No colour chosen yet."; });
+</script>
+</body>
+</html>

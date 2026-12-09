@@ -29,3 +29,48 @@ journeys:
     start: /index.html
     steps:
       - expect: { text: Order confirmed }
+
+  # Buttons page (/buttons.html): each journey clicks real buttons and checks what changed on the page.
+  - name: Counter buttons
+    start: /index.html
+    viewports: [desktop, mobile]
+    steps:
+      - click: { role: link, name: Try the buttons }
+      - expect: { url: /buttons.html }
+      - click: { role: button, name: Add one }
+      - click: { role: button, name: Add one }
+      - click: { role: button, name: Add one }
+      - expect: { text: "Count: 3" }
+      - click: { role: button, name: Reset counter }
+      - expect: { text: "Count: 0" }
+
+  - name: Show and hide details
+    start: /buttons.html
+    steps:
+      - click: { role: button, name: Show details }
+      - expect: { text: These details appear only after a click. }
+      - click: { role: button, name: Hide details }
+      - expect: { notText: These details appear only after a click. }
+
+  - name: Agree, then continue
+    start: /buttons.html
+    steps:
+      - click: { role: checkbox, name: I agree }
+      - expect: { text: You can continue now. }
+      - click: { role: button, name: Continue }
+      - expect: { text: You agreed and continued. }
+
+  - name: Open and close a dialog
+    start: /buttons.html
+    steps:
+      - click: { role: button, name: Open dialog }
+      - expect: { visible: { role: heading, name: "Are you sure?" } }
+      - click: { role: button, name: "Yes, close it" }
+      - expect: { text: Dialog closed. }
+      - expect: { notText: "Are you sure?" }
+
+  - name: Choose a colour
+    start: /buttons.html
+    steps:
+      - select: { label: Colour, option: Blue }
+      - expect: { text: You chose Blue. }
