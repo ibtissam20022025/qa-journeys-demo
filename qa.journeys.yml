@@ -24,12 +24,6 @@ journeys:
       - click: { role: button, name: Sign in }
       - expect: { text: Welcome back }
 
-  # Fails on purpose, to show how a failing journey is reported (step, reason, screenshot). Remove it afterwards.
-  - name: Order confirmation (fails on purpose)
-    start: /index.html
-    steps:
-      - expect: { text: Order confirmed }
-
   # Buttons page (/buttons.html): each journey clicks real buttons and checks what changed on the page.
   - name: Counter buttons
     start: /index.html
